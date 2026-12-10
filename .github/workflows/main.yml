@@ -6,6 +6,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      CI: true
     steps:
       - uses: actions/checkout@v4
 
@@ -31,6 +33,7 @@ jobs:
           cd ../mobile
           rm -f package-lock.json
           npm install --legacy-peer-deps
+          npm install -D typescript --legacy-peer-deps
           if [ ! -d "android" ]; then
             npx cap add android
           fi
