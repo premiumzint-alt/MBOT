@@ -33,7 +33,12 @@ jobs:
           cd ../mobile
           rm -f package-lock.json
           npm install --legacy-peer-deps
-          npm install -D typescript --legacy-peer-deps
+          npm install -D typescript@5.4.5 --legacy-peer-deps
+          if [ -f "capacitor.config.ts" ]; then
+            npx tsc capacitor.config.ts --module commonjs --esModuleInterop --skipLibCheck
+            node -e "const c = require('./capacitor.config.js'); require('fs').writeFileSync('capacitor.config.json', JSON.stringify(c.default || c, null, 2));"
+            rm -f capacitor.config.ts capacitor.config.js
+          fi
           if [ ! -d "android" ]; then
             npx cap add android
           fi
